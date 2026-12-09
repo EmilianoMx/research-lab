@@ -35,3 +35,9 @@ These rules apply to every agent, contributor, project, workstation, local devel
 - Implement automated negative tests and enforcement: code-only changes cannot invoke backup/restore/clone paths; changed-component routing is correct; cleanup is scoped, idempotent, race-safe and preserves active/rollback/user-owned assets; failure/cancellation/orphan paths are exercised; restore evidence is protected.
 - Every task must finish with tests appropriate to risk, no avoidable resources left behind, retained exceptions documented (owner, justification, expiry, approval), measured results and explicit blockers. A cleanup policy in documentation is not proof of runtime enforcement. If checks or cleanup cannot be performed, report the exact limitation and leave the task incomplete rather than claim success.
 - Changes to workflows, scripts and infrastructure require separate reviewed implementation and approval as applicable. Never silently weaken a repository's stricter policy.
+
+## Release continuity and promotion
+
+- Delivery profile. Archive versioned, reproducible research artifacts. Record their provenance, checksums and reproduction instructions.
+- Validate PRs and prepare immutable artifacts per changed component. Record revision, artifact digest, dependency provenance and test evidence. Only a protected release operator can promote the artifact that passed its canary.
+- Before a live service enables continuous promotion, demonstrate effective routing, session continuity, draining, compatibility, single execution of scheduled effects and rollback. A cut requires explicit time-limited approval for the proposed revision.
